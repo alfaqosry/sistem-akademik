@@ -1,0 +1,115 @@
+services:
+  postgres-siakad:
+    image: postgres:16-alpine
+    container_name: siakad-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-siakad}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-siakad_dev_password}
+      POSTGRES_DB: siakad_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_siakad:/var/lib/postgresql/data
+      - ./siakad/database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-siakad} -d siakad_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-hris:
+    image: postgres:16-alpine
+    container_name: hris-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-siakad}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-siakad_dev_password}
+      POSTGRES_DB: hris_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_hris:/var/lib/postgresql/data
+      - ./manajemen-pegawai/database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-siakad} -d hris_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-keuangan:
+    image: postgres:16-alpine
+    container_name: keuangan-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-siakad}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-siakad_dev_password}
+      POSTGRES_DB: keuangan_db
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata_keuangan:/var/lib/postgresql/data
+      - ./keuangan/database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-siakad} -d keuangan_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-pmb:
+    image: postgres:16-alpine
+    container_name: pmb-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-siakad}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-siakad_dev_password}
+      POSTGRES_DB: pmb_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata_pmb:/var/lib/postgresql/data
+      - ./pmb/database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-siakad} -d pmb_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: kampus-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: kampus-keycloak
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./infra/keycloak:/opt/keycloak/data/import:ro
+
+  minio:
+    image: bitnamilegacy/minio:latest
+    container_name: kampus-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin123}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/bitnami/minio/data
+
+volumes:
+  pgdata_siakad:
+  pgdata_hris:
+  pgdata_keuangan:
+  pgdata_pmb:
+  miniodata:

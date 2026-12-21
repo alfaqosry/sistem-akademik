@@ -1,0 +1,392 @@
+{
+  "realm": "kampus",
+  "enabled": true,
+  "displayName": "SSO Ekosistem Akademik Kampus",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "DOSEN",
+        "description": "Dosen Pengampu Mata Kuliah / PA"
+      },
+      {
+        "name": "KAPRODI",
+        "description": "Ketua Program Studi"
+      },
+      {
+        "name": "MAHASISWA",
+        "description": "Mahasiswa Aktif"
+      },
+      {
+        "name": "ADMIN_AKADEMIK",
+        "description": "Operator BAAK / Akademik"
+      },
+      {
+        "name": "SUPER_ADMIN",
+        "description": "Super Admin Sistem (termasuk Profil Kampus)"
+      },
+      {
+        "name": "KEUANGAN",
+        "description": "Operator Keuangan Kampus"
+      },
+      {
+        "name": "HRIS",
+        "description": "Operator Kepegawaian"
+      },
+      {
+        "name": "PMB",
+        "description": "Panitia Penerimaan Mahasiswa Baru"
+      },
+      {
+        "name": "STAF_PRODI",
+        "description": "Staf Program Studi"
+      },
+      {
+        "name": "SEKPRODI",
+        "description": "Sekretaris Program Studi"
+      },
+      {
+        "name": "KABIRO",
+        "description": "Kepala Biro"
+      },
+      {
+        "name": "KABAG",
+        "description": "Kepala Bagian"
+      },
+      {
+        "name": "KASUBAG",
+        "description": "Kepala Subbagian"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "kampus-portal",
+      "name": "Portal Ekosistem Kampus (SIAKAD, HRIS, Keuangan, PMB)",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": [
+        "http://localhost:3100/*",
+        "http://localhost:3101/*",
+        "http://localhost:3102/*",
+        "http://localhost:3103/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3100",
+        "http://localhost:3101",
+        "http://localhost:3102",
+        "http://localhost:3103",
+        "+"
+      ],
+      "protocolMappers": [
+        {
+          "name": "employeeId-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "userinfo.token.claim": "true",
+            "user.attribute": "employeeId",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "employeeId",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "nim-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "userinfo.token.claim": "true",
+            "user.attribute": "nim",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "nim",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "budi.santoso",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Dr. Budi",
+      "lastName": "Santoso, M.Kom.",
+      "email": "budi.santoso@kampus.ac.id",
+      "attributes": {
+        "employeeId": [
+          "emp-budi-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DOSEN",
+        "KAPRODI"
+      ]
+    },
+    {
+      "username": "siti.aminah",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Siti",
+      "lastName": "Aminah",
+      "email": "2026101001@kampus.ac.id",
+      "attributes": {
+        "nim": [
+          "2026101001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "MAHASISWA"
+      ]
+    },
+    {
+      "username": "admin.akademik",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Operator",
+      "lastName": "Akademik",
+      "email": "akademik@kampus.ac.id",
+      "attributes": {
+        "employeeId": [
+          "emp-budi-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN_AKADEMIK",
+        "KAPRODI"
+      ]
+    },
+    {
+      "username": "super.admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Super",
+      "lastName": "Admin",
+      "email": "superadmin@kampus.ac.id",
+      "attributes": {
+        "employeeId": [
+          "emp-budi-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "SUPER_ADMIN"
+      ]
+    },
+    {
+      "username": "hris.admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Operator",
+      "lastName": "Kepegawaian",
+      "email": "hris@kampus.ac.id",
+      "attributes": {
+        "employeeId": [
+          "emp-budi-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "HRIS"
+      ]
+    },
+    {
+      "username": "keuangan.admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Operator",
+      "lastName": "Keuangan BAUK",
+      "email": "keuangan@kampus.ac.id",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEUANGAN"
+      ]
+    },
+    {
+      "username": "pmb.panitia",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Panitia",
+      "lastName": "PMB Kampus",
+      "email": "pmb@kampus.ac.id",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "PMB"
+      ]
+    },
+    {
+      "username": "rina.akademik",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Rina",
+      "lastName": "Amelia",
+      "email": "rina.akademik@kampus.ac.id",
+      "attributes": {
+        "employeeId": [
+          "emp-akademik-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KASUBAG"
+      ]
+    },
+    {
+      "username": "dewi.stafprodi",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Dewi",
+      "lastName": "Lestari",
+      "email": "dewi.stafprodi@kampus.ac.id",
+      "attributes": {
+        "employeeId": [
+          "emp-stafprodi-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "STAF_PRODI"
+      ]
+    },
+    {
+      "username": "sari.sekprodi",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Sari",
+      "lastName": "Wulandari",
+      "email": "sari.sekprodi@kampus.ac.id",
+      "attributes": {
+        "employeeId": [
+          "emp-sekprodi-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "SEKPRODI"
+      ]
+    },
+    {
+      "username": "andi.pratama",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Andi",
+      "lastName": "Pratama",
+      "email": "andi.pratama@kampus.ac.id",
+      "attributes": {
+        "employeeId": [
+          "emp-dosen-002"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DOSEN"
+      ]
+    },
+    {
+      "username": "super.uji",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Super",
+      "lastName": "Uji",
+      "email": "super.uji@kampus.ac.id",
+      "attributes": {
+        "employeeId": [
+          "emp-super-001"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "kampus123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "SUPER_ADMIN"
+      ]
+    }
+  ]
+}
